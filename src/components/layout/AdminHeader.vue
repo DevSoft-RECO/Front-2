@@ -87,7 +87,6 @@ import { computed, onMounted } from "vue"
 import { useRoute } from "vue-router"
 import { useLayoutStore } from "@/stores/layout"
 import { useAuthStore } from "@/stores/auth"
-import AuthService from '@/services/AuthService'
 
 const layoutStore = useLayoutStore()
 const authStore = useAuthStore()
@@ -114,10 +113,8 @@ const userInitials = computed(() => {
 })
 
 // === LÓGICA DE RETORNO ===
-const handleReturnToMother = () => {
-    AuthService.logoutLocal();
-    const motherAppUrl = import.meta.env.VITE_MOTHER_APP_URL || 'http://localhost:5173';
-    window.location.href = motherAppUrl;
+const handleReturnToMother = async () => {
+    await authStore.returnToPortal();
 }
 
 // Asegurar que tenemos datos al cargar

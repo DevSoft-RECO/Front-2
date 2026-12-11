@@ -1,8 +1,9 @@
 import { preparePKCE } from '@/utils/auth-crypto';
+import { AUTH_KEYS, TAB_ID } from '@/utils/auth-keys';
+import api from '@/api/axios';
 
 // Variables de entorno
 const MOTHER_API_URL = import.meta.env.VITE_MOTHER_API_URL || 'http://localhost:8000';
-const MOTHER_APP_URL = import.meta.env.VITE_MOTHER_APP_URL || 'http://localhost:5173';
 const CLIENT_ID = import.meta.env.VITE_CLIENT_ID;
 const REDIRECT_URI = import.meta.env.VITE_REDIRECT_URI;
 
@@ -29,18 +30,39 @@ export default {
   },
 
   /**
-   * 2. LOGOUT CENTRALIZADO
+   * 2. CIERRE SOLO EN ESTA HIJA (expira cookies propias sin tocar App Madre)
    */
-  logout() {
+  async logoutDaughterOnly() {
+    try {
+      await api.post('/sso/logout', {}, { _skipAuthRedirect: true });
+    } catch {
+      // Continuar con limpieza local aunque falle la red
+    }
+
     this.logoutLocal();
-    // Redirigir al logout de la Madre (Backend para destruir cookies de sesión)
+
+    if (typeof BroadcastChannel !== 'undefined') {
+      const channel = new BroadcastChannel(AUTH_KEYS.LOGOUT_CHANNEL);
+      channel.postMessage({ type: 'logout', sender: TAB_ID });
+      channel.close();
+    }
+  },
+
+  /**
+   * 3. LOGOUT CENTRALIZADO (cierra cookies de la hija y luego cierra sesión global en App Madre)
+   */
+  async logout() {
+    await this.logoutDaughterOnly();
     window.location.href = `${MOTHER_API_URL}/logout`;
   },
 
   logoutLocal() {
-    const keysToRemove = ['access_token', 'user_data', 'pkce_verifier'];
-    keysToRemove.forEach(k => {
-      localStorage.removeItem(k);
+    const keysToRemove = [
+      AUTH_KEYS.USER_DATA,
+      AUTH_KEYS.PKCE_VERIFIER,
+      AUTH_KEYS.AUTH_REDIRECT
+    ];
+    keysToRemove.forEach((k) => {
       sessionStorage.removeItem(k);
     });
   }

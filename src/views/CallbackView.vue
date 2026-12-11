@@ -2,6 +2,7 @@
 import { onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
+import { AUTH_KEYS } from '@/utils/auth-keys'
 
 const route = useRoute()
 const router = useRouter()
@@ -42,14 +43,19 @@ onMounted(async () => {
     // 2. Procesar el intercambio de código en el store
     await authStore.handlePKCECallback(code)
 
+    if (authStore.isForbidden) {
+      router.replace({ name: 'unauthorized' })
+      return
+    }
+
     status.value = 'Acceso autorizado'
     subStatus.value =
       'Bienvenido a los sistemas internos de la Cooperativa YAMAN KUTX.'
 
     // Redirección Dinámica: Volver a donde el usuario intentaba entrar
-    const redirectUrl = sessionStorage.getItem('auth_redirect_to') || { name: 'dashboard' };
-    if (sessionStorage.getItem('auth_redirect_to')) {
-       sessionStorage.removeItem('auth_redirect_to');
+    const redirectUrl = sessionStorage.getItem(AUTH_KEYS.AUTH_REDIRECT) || { name: 'dashboard' };
+    if (sessionStorage.getItem(AUTH_KEYS.AUTH_REDIRECT)) {
+       sessionStorage.removeItem(AUTH_KEYS.AUTH_REDIRECT);
     }
 
     setTimeout(() => {

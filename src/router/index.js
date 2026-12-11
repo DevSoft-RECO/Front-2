@@ -90,50 +90,44 @@ const router = createRouter({
 })
 
 // --- GUARDIA DE NAVEGACIÓN ---
-// --- GUARDIA DE NAVEGACIÓN ---
 router.beforeEach(async (to, from, next) => {
   const authStore = useAuthStore()
 
-  // 0. Si vamos al Callback (Legacy) o Unauthorized, dejamos pasar SIEMPRE
-  // Nota: Con la lógica anterior, el 'CallbackView' ya casi no se usará si entra por aquí,
-  // pero lo dejamos por compatibilidad o fallback explícito.
+  // 0. Si vamos al Callback o Unauthorized, dejamos pasar SIEMPRE
   if (to.name === 'callback' || to.name === 'unauthorized') {
     return next()
   }
 
-  const isAuthenticated = !!authStore.token
+  // 1. Validar sesión real contra /api/me (cookie HttpOnly) al cargar la pestaña
+  if (!authStore.isReady) {
+    try {
+      await authStore.fetchUser()
+    } catch {
+      // Error de red/servidor: continuar evaluación según estado actual
+    }
+  }
 
-  // Caso 1: Ruta requiere Auth y no tenemos token
+  // Si el backend respondió 403 (sin rol Super Admin), mostrar pantalla de acceso denegado
+  if (authStore.isForbidden) {
+    return next({ name: 'unauthorized' })
+  }
+
+  const isAuthenticated = !!authStore.user
+
+  // 2. Ruta requiere Auth y no hay sesión activa
   if (to.matched.some((record) => record.meta.requiresAuth) || to.path === '/') {
     if (!isAuthenticated) {
       console.log('🔒 Acceso Hija: Usuario sin sesión. Iniciando flujo SSO...')
       authStore.login(to.fullPath)
-      // CRÍTICO: Bloqueamos a Vue Router mientras redirecciona
       return next(false)
     }
   }
 
-
-  // Caso 2: Estamos autenticados, verificar identidad y permisos
-  if (isAuthenticated) {
-    // Asegurar que el usuario esté cargado
-    if (!authStore.isReady) {
-      try {
-        await authStore.fetchUser();
-      } catch {
-        // RE-AUTENTICACIÓN FLUIDA: 
-        // Si el token falló, intentamos PKCE antes de rendirnos
-        authStore.login(to.fullPath);
-        return next(false);
-      }
-    }
-
-
-    // Verificar Rol
-    if (to.meta.role && !authStore.hasRole(to.meta.role)) {
-      console.warn(`⛔ Acceso denegado: Usuario no tiene el rol '${to.meta.role}'. Redirigiendo a pantalla de error...`);
-      return next({ name: 'unauthorized' });
-    }
+  // 3. Verificar Rol si la ruta lo exige
+  const requiredRole = to.matched.find((record) => record.meta.role)?.meta.role
+  if (isAuthenticated && requiredRole && !authStore.hasRole(requiredRole)) {
+    console.warn(`⛔ Acceso denegado: Usuario no tiene el rol '${requiredRole}'. Redirigiendo a pantalla de error...`)
+    return next({ name: 'unauthorized' })
   }
 
   next()

@@ -1,3 +1,5 @@
+import { AUTH_KEYS } from '@/utils/auth-keys';
+
 export function generateRandomString(length) {
     const charset = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~';
     const randomValues = window.crypto.getRandomValues(new Uint8Array(length));
@@ -28,6 +30,6 @@ export async function preparePKCE() {
     const verifier = generateRandomString(128);
     const challengeBuffer = await sha256(verifier);
     const challenge = base64urlencode(challengeBuffer);
-    sessionStorage.setItem('pkce_verifier', verifier);
+    sessionStorage.setItem(AUTH_KEYS.PKCE_VERIFIER, verifier);
     return challenge;
 }
