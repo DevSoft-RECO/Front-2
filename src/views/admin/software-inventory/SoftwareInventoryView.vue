@@ -5,6 +5,7 @@ import AdminContent from '@/components/layout/AdminContent.vue';
 import BrandLoader from '@/components/shared/BrandLoader.vue';
 import SoftwareFormModal from './SoftwareFormModal.vue';
 import Swal from 'sweetalert2';
+import { sanitizeHttpUrl } from '@/utils/security';
 
 // State
 const softwareList = ref([]);
@@ -225,7 +226,7 @@ onMounted(() => {
                         </td>
 
                         <td class="px-6 py-4 whitespace-nowrap text-sm">
-                            <a v-if="item.enlace" :href="item.enlace" target="_blank" class="text-azul-cope hover:underline flex items-center gap-1">
+                            <a v-if="sanitizeHttpUrl(item.enlace)" :href="sanitizeHttpUrl(item.enlace)" target="_blank" rel="noopener noreferrer" class="text-azul-cope hover:underline flex items-center gap-1">
                                 Ir al sitio
                                 <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
                             </a>
