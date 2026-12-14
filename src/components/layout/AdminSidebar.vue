@@ -9,26 +9,27 @@
   >
     <div
       v-if="layoutStore.isSidebarOpen"
-      class="fixed inset-0 bg-gray-900/50 backdrop-blur-sm z-40 md:hidden"
+      class="fixed inset-0 bg-gray-900/60 backdrop-blur-sm z-30 md:hidden"
       @click="layoutStore.closeSidebar"
     ></div>
   </Transition>
 
   <aside
-    class="fixed inset-y-0 left-0 z-50 flex flex-col transition-all duration-300 shadow-2xl
-           bg-azul-cope dark:bg-gray-900
-           border-r border-transparent dark:border-gray-800"
+    class="fixed top-4 bottom-4 left-4 z-40 flex flex-col transition-[transform,width] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] shadow-2xl
+           bg-gradient-to-b from-[#0b2f5c] via-[#072347] to-[#041730]
+           dark:from-[#082244] dark:via-[#061a36] dark:to-[#041226]
+           backdrop-blur-xl border border-blue-300/15 dark:border-blue-300/10 rounded-2xl print:hidden"
     :class="[
       layoutStore.isSidebarOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0',
-      layoutStore.isCollapsed ? 'w-20' : 'w-72'
+      layoutStore.isCollapsed ? 'w-20' : 'w-64'
     ]"
   >
-    <div class="h-16 flex items-center justify-between px-6 shrink-0
-                bg-black/10 dark:bg-black/20 border-b border-white/5 dark:border-gray-800">
-      <div v-if="!layoutStore.isCollapsed" class="flex items-center gap-3 fade-in w-full">
-        <img src="@/assets/logoyk.svg" alt="YK" class="h-8 w-auto object-contain brightness-0 invert" />
-        <span class="font-bold text-lg tracking-wider uppercase text-white dark:text-gray-100">
-            Yaman Kutx
+    <div class="h-16 flex items-center justify-between px-5 shrink-0
+                border-b border-blue-300/15 dark:border-blue-300/10 rounded-t-2xl">
+      <div v-if="!layoutStore.isCollapsed" class="flex items-center gap-2.5 fade-in overflow-hidden">
+        <img src="@/assets/logoyk.svg" alt="YK" class="h-7 w-auto object-contain brightness-0 invert shrink-0" />
+        <span class="text-xs font-black tracking-wider uppercase text-white truncate">
+            INVENTARIO - <span class="text-verde-cope">YK</span>
         </span>
       </div>
       <div v-else class="w-full flex justify-center fade-in">
@@ -37,7 +38,7 @@
     </div>
 
     <nav
-      class="flex-1 py-6 px-3 space-y-2 custom-scrollbar"
+      class="flex-1 py-5 px-3 space-y-1.5 custom-scrollbar"
       :class="layoutStore.isCollapsed ? 'overflow-visible' : 'overflow-y-auto'"
     >
       <template v-for="item in menuItems" :key="item.id">
@@ -46,116 +47,128 @@
             <RouterLink
             :to="item.route"
             @click="handleItemClick"
-            class="flex items-center px-3 py-3 rounded-lg transition-all duration-200 group border-l-4"
+            class="flex items-center px-3.5 py-2.5 rounded-xl transition-colors duration-150 group"
             :class="[
                 isActive(item.route)
-                ? 'bg-white/10 dark:bg-gray-800 border-verde-cope text-white dark:text-verde-cope shadow-lg'
-                : 'border-transparent text-gray-300 dark:text-gray-400 hover:bg-white/5 dark:hover:bg-gray-800 hover:text-white dark:hover:text-gray-100',
-                layoutStore.isCollapsed ? 'justify-center pl-0 border-l-0' : ''
+                ? 'bg-verde-cope text-slate-950 font-bold shadow-lg shadow-verde-cope/25'
+                : 'text-blue-100/80 hover:bg-white/10 hover:text-white',
+                layoutStore.isCollapsed ? 'justify-center px-0' : ''
             ]"
             >
-                <span class="shrink-0 transition-colors duration-200"
-                      :class="isActive(item.route) ? 'text-verde-cope' : 'group-hover:text-verde-cope'">
-                    <svg v-html="item.iconSvg" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"></svg>
+                <span class="shrink-0 transition-colors duration-150"
+                      :class="isActive(item.route) ? 'text-slate-950' : 'text-blue-200/80 group-hover:text-white'">
+                    <svg v-html="item.iconSvg" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"></svg>
                 </span>
 
-                <span v-if="!layoutStore.isCollapsed" class="ml-3 font-medium truncate">
+                <span v-if="!layoutStore.isCollapsed" class="ml-3 font-medium text-sm truncate">
                     {{ item.label }}
                 </span>
             </RouterLink>
 
             <div
                 v-if="layoutStore.isCollapsed"
-                class="absolute left-full top-0 ml-2 px-3 py-2 bg-verde-cope text-white text-sm font-bold rounded-md shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 whitespace-nowrap pointer-events-none"
+                class="absolute left-full top-1/2 -translate-y-1/2 ml-3 px-3 py-1.5 bg-[#072347] border border-blue-300/20 text-white text-xs font-bold rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-opacity duration-150 z-50 whitespace-nowrap pointer-events-none"
                 style="width: max-content;"
             >
                 {{ item.label }}
-                <div class="absolute top-3 -left-1 w-2 h-2 bg-verde-cope transform rotate-45"></div>
             </div>
         </div>
 
-        <div v-else class="relative group">
+        <div
+            v-else
+            class="relative group"
+            @mouseenter="layoutStore.isCollapsed && (activeFlyoutId = item.id)"
+            @mouseleave="layoutStore.isCollapsed && activeFlyoutId === item.id && (activeFlyoutId = null)"
+        >
             <button
+                type="button"
                 @click="handleGroupClick(item.id)"
-                class="w-full flex items-center px-3 py-3 rounded-lg transition-all duration-200 group border-l-4 border-transparent"
+                :aria-expanded="layoutStore.isCollapsed ? activeFlyoutId === item.id : openGroups.includes(item.id)"
+                class="w-full flex items-center px-3.5 py-2.5 rounded-xl transition-colors duration-150 group"
                 :class="[
-                    openGroups.includes(item.id) && !layoutStore.isCollapsed
-                    ? 'bg-black/20 dark:bg-black/40 text-white dark:text-gray-100'
-                    : 'text-gray-300 dark:text-gray-400 hover:bg-white/5 dark:hover:bg-gray-800 hover:text-white',
-                    layoutStore.isCollapsed ? 'justify-center pl-0' : 'justify-between'
+                    (openGroups.includes(item.id) && !layoutStore.isCollapsed) || hasActiveChild(item)
+                    ? 'bg-white/10 text-white'
+                    : 'text-blue-100/80 hover:bg-white/10 hover:text-white',
+                    layoutStore.isCollapsed ? 'justify-center px-0' : 'justify-between'
                 ]"
             >
-                <div class="flex items-center">
-                    <span class="shrink-0 transition-colors" :class="openGroups.includes(item.id) ? 'text-verde-cope' : 'group-hover:text-verde-cope'">
-                        <svg v-html="item.iconSvg" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"></svg>
+                <div class="flex items-center min-w-0">
+                    <span class="shrink-0 transition-colors duration-150" :class="hasActiveChild(item) ? 'text-verde-cope' : 'text-blue-200/80 group-hover:text-white'">
+                        <svg v-html="item.iconSvg" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"></svg>
                     </span>
-                    <span v-if="!layoutStore.isCollapsed" class="ml-3 font-medium truncate">{{ item.label }}</span>
+                    <span v-if="!layoutStore.isCollapsed" class="ml-3 font-medium text-sm truncate">{{ item.label }}</span>
                 </div>
 
                 <svg
                     v-if="!layoutStore.isCollapsed"
-                    class="w-4 h-4 transition-transform duration-300"
-                    :class="openGroups.includes(item.id) ? 'text-verde-cope rotate-180' : 'text-gray-400'"
+                    class="w-4 h-4 shrink-0 transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]"
+                    :class="openGroups.includes(item.id) ? 'text-verde-cope rotate-180' : 'text-blue-200/70'"
                     fill="none" viewBox="0 0 24 24" stroke="currentColor"
                 >
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                 </svg>
             </button>
 
+            <!-- Floating Popover (Collapsed mode with pl-3 hover bridge + single activeFlyoutId) -->
             <div
-                v-if="layoutStore.isCollapsed"
-                class="absolute left-full top-0 ml-3 w-56 bg-azul-cope dark:bg-gray-800 border border-white/10 dark:border-gray-700 rounded-xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 origin-top-left p-2 overflow-hidden"
+                v-if="layoutStore.isCollapsed && activeFlyoutId === item.id"
+                class="absolute left-full top-0 pl-3 z-50 origin-top-left animate-modal-enter"
             >
-                 <div class="px-3 py-2 text-xs font-bold text-verde-cope uppercase tracking-wider border-b border-white/10 dark:border-gray-700 mb-1">
-                    {{ item.label }}
+                 <div class="w-56 bg-[#072347] dark:bg-[#061a36] border border-blue-300/20 rounded-xl shadow-2xl p-2">
+                     <div class="px-2 py-1 text-[11px] font-bold text-verde-cope uppercase tracking-wider border-b border-blue-300/15 mb-1">
+                        {{ item.label }}
+                     </div>
+
+                     <RouterLink
+                      v-for="child in item.children"
+                      :key="child.route"
+                      :to="child.route"
+                      @click="handleItemClick"
+                      class="px-2.5 py-1.5 rounded-lg text-xs transition-colors duration-150 flex items-center gap-2"
+                      :class="isActive(child.route)
+                        ? 'bg-verde-cope text-slate-950 font-bold'
+                        : 'text-blue-100/85 hover:bg-white/10 hover:text-white'"
+                    >
+                      <span class="w-1.5 h-1.5 rounded-full shrink-0" :class="isActive(child.route) ? 'bg-slate-950' : 'bg-blue-300/70'"></span>
+                      <span class="truncate">{{ child.label }}</span>
+                    </RouterLink>
                  </div>
-
-                 <RouterLink
-                  v-for="child in item.children"
-                  :key="child.route"
-                  :to="child.route"
-                  @click="handleItemClick"
-                  class="block px-3 py-2 rounded-lg text-sm transition-colors"
-                  :class="isActive(child.route)
-                    ? 'bg-white/10 dark:bg-gray-700 text-white font-medium'
-                    : 'text-gray-300 dark:text-gray-400 hover:bg-white/5 dark:hover:bg-gray-700 hover:text-white'"
-                >
-                  {{ child.label }}
-                </RouterLink>
-
-                 <div class="absolute top-4 -left-1.5 w-3 h-3 bg-azul-cope dark:bg-gray-800 border-l border-b border-white/10 dark:border-gray-700 transform rotate-45"></div>
             </div>
 
             <div
                 v-if="openGroups.includes(item.id) && !layoutStore.isCollapsed"
-                class="mt-1 ml-4 pl-4 border-l border-white/20 dark:border-gray-700 space-y-1"
+                class="mt-1 ml-4 pl-2 border-l border-white/15 space-y-1"
             >
                 <RouterLink
                     v-for="child in item.children"
                     :key="child.route"
                     :to="child.route"
                     @click="handleItemClick"
-                    class="block px-3 py-2 rounded-md text-sm transition-colors duration-200"
+                    class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs transition-colors duration-150"
                     :class="isActive(child.route)
-                        ? 'text-verde-cope font-bold'
-                        : 'text-gray-400 dark:text-gray-500 hover:text-white dark:hover:text-gray-300'"
+                        ? 'bg-verde-cope/20 text-verde-cope font-bold'
+                        : 'text-blue-100/75 hover:bg-white/5 hover:text-white'"
                 >
-                    {{ child.label }}
+                    <span
+                        class="w-1.5 h-1.5 rounded-full shrink-0"
+                        :class="isActive(child.route) ? 'bg-verde-cope' : 'bg-blue-200/40'"
+                    ></span>
+                    <span class="truncate">{{ child.label }}</span>
                 </RouterLink>
             </div>
         </div>
       </template>
     </nav>
 
-    <div class="p-4 mt-auto border-t border-white/10 dark:border-gray-800 shrink-0">
+    <div class="p-3 mt-auto border-t border-blue-300/15 dark:border-blue-300/10 shrink-0 rounded-b-2xl">
         <div v-if="!layoutStore.isCollapsed" class="fade-in text-center">
-            <p class="text-xs font-medium text-gray-400 dark:text-gray-500 mb-1">Desarrollado por</p>
-            <p class="text-xs font-bold text-white dark:text-gray-300 tracking-wide">
+            <p class="text-[10px] text-blue-200/60">Desarrollado por</p>
+            <p class="text-[11px] font-bold text-white tracking-wide">
                 Área de Informática <span class="text-verde-cope">2025</span>
             </p>
         </div>
         <div v-else class="flex justify-center fade-in">
-            <svg class="w-5 h-5 text-gray-400 dark:text-gray-600 hover:text-verde-cope cursor-help" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg class="w-4 h-4 text-blue-200/60 hover:text-verde-cope cursor-help transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
             </svg>
         </div>
@@ -171,12 +184,11 @@ import { useLayoutStore } from "@/stores/layout"
 const route = useRoute()
 const layoutStore = useLayoutStore()
 const openGroups = ref([])
+const activeFlyoutId = ref(null)
 
 // --- NUEVA FUNCIÓN PARA CERRAR EN MÓVIL ---
 const handleItemClick = () => {
-  // Verificamos si la pantalla es menor a 'md' (768px en Tailwind por defecto)
-  // O simplemente llamamos a closeSidebar. Tu CSS se encarga de que
-  // en escritorio no se oculte aunque isSidebarOpen sea false.
+  activeFlyoutId.value = null
   if (window.innerWidth < 768) {
       layoutStore.closeSidebar()
   }
@@ -234,8 +246,15 @@ const menuItems = [
 
 const isActive = (path) => route.path === path
 
+const hasActiveChild = (item) => {
+    return Array.isArray(item.children) && item.children.some(child => route.path === child.route)
+}
+
 const handleGroupClick = (id) => {
-    if (layoutStore.isCollapsed) return
+    if (layoutStore.isCollapsed) {
+        activeFlyoutId.value = activeFlyoutId.value === id ? null : id
+        return
+    }
     if (openGroups.value.includes(id)) {
         openGroups.value = []
     } else {

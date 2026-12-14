@@ -1,24 +1,30 @@
 <template>
-  <div class="flex h-screen bg-gray-50 dark:bg-gray-950 text-gray-800 dark:text-gray-100 font-sans overflow-hidden transition-colors duration-300">
-    
+  <div class="relative flex h-screen bg-slate-100 dark:bg-[#070f1d] text-slate-900 dark:text-slate-100 font-sans overflow-hidden transition-colors duration-200">
+
+    <!-- Dynamic background layer: Clean institutional light surface / Deep midnight navy dark surface -->
+    <div class="absolute inset-0 z-0 bg-gradient-to-br from-slate-100 via-[#eef3f9] to-slate-100 dark:from-[#070f1d] dark:via-[#0a1628] dark:to-[#060d18] transition-colors duration-200 print:hidden">
+      <div class="absolute inset-0 opacity-[0.35] dark:opacity-[0.06] bg-[radial-gradient(#013d7b_1px,transparent_1px)] dark:bg-[radial-gradient(#94a3b8_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(122,194,21,0.08)_0%,transparent_45%)] dark:bg-[radial-gradient(circle_at_top_right,rgba(122,194,21,0.07)_0%,transparent_50%)] pointer-events-none"></div>
+    </div>
+
     <AdminSidebar />
 
-    <div 
-      class="flex flex-col flex-1 h-full transition-all duration-300 ease-[cubic-bezier(0.25,0.8,0.25,1)]"
-      :class="[layoutStore.isCollapsed ? 'md:ml-20' : 'md:ml-72']"
+    <div
+      class="flex flex-col flex-1 min-w-0 h-full transition-[margin] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] relative print:ml-0"
+      :class="[layoutStore.isCollapsed ? 'md:ml-24' : 'md:ml-72']"
     >
-      
+
       <AdminHeader />
 
-      <main class="flex-1 overflow-x-hidden overflow-y-auto p-6 relative custom-scrollbar">
+      <main class="flex-1 overflow-x-hidden overflow-y-auto p-4 sm:p-6 relative custom-scrollbar text-slate-900 dark:text-slate-100">
         <RouterView v-slot="{ Component }">
-          <Transition 
-            enter-active-class="transition ease-out duration-200"
-            enter-from-class="opacity-0 translate-y-2"
+          <Transition
+            enter-active-class="transition ease-out duration-150"
+            enter-from-class="opacity-0 translate-y-1"
             enter-to-class="opacity-100 translate-y-0"
-            leave-active-class="transition ease-in duration-150"
+            leave-active-class="transition ease-in duration-100"
             leave-from-class="opacity-100 translate-y-0"
-            leave-to-class="opacity-0 translate-y-2"
+            leave-to-class="opacity-0 translate-y-1"
             mode="out-in"
           >
             <component :is="Component" />

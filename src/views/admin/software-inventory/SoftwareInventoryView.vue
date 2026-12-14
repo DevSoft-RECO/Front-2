@@ -178,31 +178,31 @@ onMounted(() => {
         </div>
 
         <!-- Table -->
-        <div class="w-full overflow-x-auto bg-white dark:bg-gray-800 rounded-lg shadow border border-gray-200 dark:border-gray-700">
-             <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
-                <thead class="bg-gray-50 dark:bg-gray-700/50">
+        <div class="w-full overflow-x-auto custom-scrollbar bg-white dark:bg-[#0f1d33] rounded-2xl shadow-sm dark:shadow-lg border border-slate-200/80 dark:border-slate-700/60">
+             <table class="min-w-[760px] w-full divide-y divide-slate-200 dark:divide-slate-700/60">
+                <thead class="bg-slate-50 dark:bg-[#0b172a]">
                     <tr>
-                        <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Software</th>
-                        <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Tipo</th>
-                        <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Credenciales</th>
-                        <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Acceso</th>
-                        <th class="px-6 py-3 text-right text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Acciones</th>
+                        <th scope="col" class="px-6 py-3.5 text-left text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider">Software</th>
+                        <th scope="col" class="px-6 py-3.5 text-left text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider whitespace-nowrap">Tipo</th>
+                        <th scope="col" class="px-6 py-3.5 text-left text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider">Credenciales</th>
+                        <th scope="col" class="px-6 py-3.5 text-left text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider whitespace-nowrap">Acceso</th>
+                        <th scope="col" class="px-6 py-3.5 text-right text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider whitespace-nowrap">Acciones</th>
                     </tr>
                 </thead>
-                <tbody class="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
+                <tbody class="bg-white dark:bg-[#0f1d33] divide-y divide-slate-100 dark:divide-slate-700/60">
                     <tr v-if="loading && softwareList.length === 0">
-                        <td colspan="5" class="px-6 py-8 text-center text-gray-500"><BrandLoader /></td>
+                        <td colspan="5" class="px-6 py-8 text-center text-slate-500"><BrandLoader /></td>
                     </tr>
                     <tr v-else-if="softwareList.length === 0">
-                         <td colspan="5" class="px-6 py-8 text-center text-gray-500">
+                         <td colspan="5" class="px-6 py-8 text-center text-slate-500 dark:text-slate-400">
                             {{ filterName || filterType ? 'No se encontraron resultados.' : 'No hay software registrado.' }}
                         </td>
                     </tr>
-                    <tr v-for="item in softwareList" :key="item.id" class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors group">
+                    <tr v-for="item in softwareList" :key="item.id" class="hover:bg-slate-50 dark:hover:bg-[#162742]/70 transition-colors group">
 
-                        <td class="px-6 py-4">
-                            <div class="text-sm font-medium text-gray-900 dark:text-white">{{ item.nombre }}</div>
-                            <div class="text-xs text-gray-500 dark:text-gray-400 line-clamp-1">{{ item.descripcion }}</div>
+                        <td class="px-6 py-4 max-w-[260px]">
+                            <div class="text-sm font-medium text-slate-900 dark:text-white truncate" :title="item.nombre">{{ item.nombre }}</div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400 line-clamp-1 break-words" :title="item.descripcion || ''">{{ item.descripcion }}</div>
                         </td>
 
                         <td class="px-6 py-4 whitespace-nowrap">

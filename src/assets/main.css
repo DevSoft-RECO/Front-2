@@ -1,13 +1,163 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
-
-
 @theme {
+  --color-azul-cope: #013d7b;
+  --color-azul-cope-deep: #061830;
+  --color-verde-cope: #7AC215;
+  --color-gris-cope: #EDEDED;
+  --ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1);
+}
 
+/* Superficies del navegador y accesibilidad */
+::selection {
+  background-color: rgba(1, 61, 123, 0.18);
+  color: #013d7b;
+}
 
---color-azul-cope: #013d7b;
---color-verde-cope: #5aba03;
---color-gris-cope: #EDEDED;
+.dark ::selection {
+  background-color: rgba(122, 194, 21, 0.28);
+  color: #f8fafc;
+}
 
+input,
+textarea,
+select {
+  caret-color: #013d7b;
+}
+
+.dark input,
+.dark textarea,
+.dark select {
+  caret-color: #7AC215;
+}
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid #013d7b;
+  outline-offset: 2px;
+}
+
+.dark :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline-color: #7AC215;
+}
+
+table {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Feedback táctil en botones */
+button:not(:disabled) {
+  transition-property: transform, background-color, border-color, color, opacity, box-shadow;
+  transition-duration: 150ms;
+  transition-timing-function: var(--ease-out-expo);
+}
+
+button:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+/* Animaciones de entrada rápidas */
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-modal-enter {
+  animation: modalEnter 180ms var(--ease-out-expo) both;
+}
+
+/* SweetAlert2 sincronizado con modo claro y oscuro */
+.swal2-popup {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #0f172a !important;
+  border-radius: 20px !important;
+  box-shadow: 0 20px 45px -12px rgba(15, 23, 42, 0.18) !important;
+}
+
+.swal2-title {
+  color: #0f172a !important;
+}
+
+.swal2-html-container {
+  color: #475569 !important;
+}
+
+.swal2-confirm {
+  background-color: #013d7b !important;
+  border-radius: 12px !important;
+}
+
+.swal2-cancel {
+  background-color: #e2e8f0 !important;
+  color: #334155 !important;
+  border-radius: 12px !important;
+}
+
+.dark .swal2-popup {
+  background: rgba(15, 29, 51, 0.96) !important;
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(148, 163, 184, 0.2) !important;
+  color: #f1f5f9 !important;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55) !important;
+}
+
+.dark .swal2-title,
+.dark .swal2-html-container {
+  color: #f1f5f9 !important;
+}
+
+.dark .swal2-confirm {
+  background-color: #2563eb !important;
+}
+
+.dark .swal2-cancel {
+  background-color: rgba(148, 163, 184, 0.18) !important;
+  color: #e2e8f0 !important;
+}
+
+/* Scrollbars sincronizados claro / oscuro */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(1, 61, 123, 0.55);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(122, 194, 21, 0.55);
+}
+
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(100, 116, 139, 0.35) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

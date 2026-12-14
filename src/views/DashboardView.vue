@@ -1,5 +1,5 @@
 <template>
-    <div class="space-y-6 animate-fade-in-up">
+    <div class="space-y-6">
 
       <!-- Top Actions Grid (3 cards in a row) -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -7,13 +7,13 @@
 
         <!-- Inventario General -->
         <RouterLink to="/admin/inventarios" class="cursor-pointer group">
-            <div class="p-6 rounded-xl shadow-sm border bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 transition-all hover:shadow-md hover:border-azul-cope h-full">
+            <div class="p-6 rounded-2xl shadow-sm dark:shadow-lg border bg-white dark:bg-[#0f1d33] border-slate-200/80 dark:border-slate-700/60 transition-[border-color,box-shadow] duration-150 hover:shadow-md hover:border-azul-cope dark:hover:border-blue-400/50 h-full">
             <div class="flex items-center justify-between">
                 <div>
-                <p class="text-sm text-gray-500 dark:text-gray-400 mb-1">Activos</p>
-                <h3 class="text-xl font-bold text-gray-800 dark:text-gray-100 group-hover:text-azul-cope transition-colors">Inventario General</h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mb-1">Activos</p>
+                <h3 class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-azul-cope dark:group-hover:text-blue-400 transition-colors">Inventario General</h3>
                 </div>
-                <div class="p-3 rounded-lg bg-blue-50 text-azul-cope dark:bg-blue-900/20 dark:text-blue-300">
+                <div class="p-3 rounded-xl bg-blue-50 text-azul-cope dark:bg-blue-500/15 dark:text-blue-300">
                 <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" /></svg>
                 </div>
             </div>
@@ -22,13 +22,13 @@
 
         <!-- Inventario Software -->
         <RouterLink to="/admin/inventario-software" class="cursor-pointer group">
-            <div class="p-6 rounded-xl shadow-sm border bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 transition-all hover:shadow-md hover:border-azul-cope h-full">
+            <div class="p-6 rounded-2xl shadow-sm dark:shadow-lg border bg-white dark:bg-[#0f1d33] border-slate-200/80 dark:border-slate-700/60 transition-[border-color,box-shadow] duration-150 hover:shadow-md hover:border-azul-cope dark:hover:border-blue-400/50 h-full">
             <div class="flex items-center justify-between">
                 <div>
-                <p class="text-sm text-gray-500 dark:text-gray-400 mb-1">Licencias</p>
-                <h3 class="text-xl font-bold text-gray-800 dark:text-gray-100 group-hover:text-azul-cope transition-colors">Inv. Software</h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mb-1">Licencias</p>
+                <h3 class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-azul-cope dark:group-hover:text-blue-400 transition-colors">Inv. Software</h3>
                 </div>
-                <div class="p-3 rounded-lg bg-green-50 text-green-600 dark:bg-green-900/20 dark:text-green-300">
+                <div class="p-3 rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-300">
                 <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>
                 </div>
             </div>
@@ -37,16 +37,16 @@
       </div>
 
       <!-- Expanded Calendar Widget -->
-      <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-          <div class="flex items-center justify-between mb-6">
+      <div class="bg-white dark:bg-[#0f1d33] rounded-2xl shadow-sm dark:shadow-lg border border-slate-200/80 dark:border-slate-700/60 p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
               <div>
-                  <h3 class="text-xl font-bold text-gray-800 dark:text-gray-100 flex items-center gap-2">
-                      <svg class="w-6 h-6 text-azul-cope" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                  <h3 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                      <svg class="w-6 h-6 text-azul-cope dark:text-verde-cope" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
                       Agenda de Actividades
                   </h3>
-                  <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Visualiza y gestiona las tareas programadas</p>
+                  <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Visualiza y gestiona las tareas programadas</p>
               </div>
-              <RouterLink to="/admin/calendario" class="bg-gray-100 dark:bg-gray-700 px-4 py-2 rounded-lg text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors font-medium">Gestionar Calendario</RouterLink>
+              <RouterLink to="/admin/calendario" class="bg-slate-100 dark:bg-[#162742] px-4 py-2 rounded-xl text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-colors font-medium">Gestionar Calendario</RouterLink>
           </div>
           <div class="overflow-hidden h-[700px] w-full">
              <EventCalendar

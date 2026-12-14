@@ -107,32 +107,36 @@ onMounted(() => {
         </div>
 
         <!-- Tabla -->
-        <div class="overflow-x-auto bg-white dark:bg-gray-800 rounded-lg shadow border border-gray-200 dark:border-gray-700">
-            <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
-                <thead class="bg-gray-50 dark:bg-gray-700/50">
+        <div class="overflow-x-auto custom-scrollbar bg-white dark:bg-[#0f1d33] rounded-2xl shadow-sm dark:shadow-lg border border-slate-200/80 dark:border-slate-700/60">
+            <table class="min-w-[600px] w-full divide-y divide-slate-200 dark:divide-slate-700/60">
+                <thead class="bg-slate-50 dark:bg-[#0b172a]">
                     <tr>
-                        <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">ID</th>
-                        <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Nombre</th>
-                        <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Descripción</th>
-                        <th class="px-6 py-3 text-right text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Acciones</th>
+                        <th scope="col" class="px-6 py-3.5 text-left text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider whitespace-nowrap">ID</th>
+                        <th scope="col" class="px-6 py-3.5 text-left text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider">Nombre</th>
+                        <th scope="col" class="px-6 py-3.5 text-left text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider">Descripción</th>
+                        <th scope="col" class="px-6 py-3.5 text-right text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider whitespace-nowrap">Acciones</th>
                     </tr>
                 </thead>
-                <tbody class="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
+                <tbody class="bg-white dark:bg-[#0f1d33] divide-y divide-slate-100 dark:divide-slate-700/60">
                     <tr v-if="loading && categories.length === 0">
-                        <td colspan="4" class="px-6 py-12 text-center text-gray-500">
+                        <td colspan="4" class="px-6 py-12 text-center text-slate-500">
                             <BrandLoader />
                         </td>
                     </tr>
                     <tr v-else-if="categories.length === 0">
-                        <td colspan="4" class="px-6 py-4 text-center text-gray-500">No hay categorías registradas.</td>
+                        <td colspan="4" class="px-6 py-4 text-center text-slate-500 dark:text-slate-400">No hay categorías registradas.</td>
                     </tr>
-                    <tr v-for="cat in categories" :key="cat.id" class="hover:bg-gray-50 dark:hover:bg-gray-700/50">
-                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">{{ cat.id }}</td>
-                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-white">{{ cat.nombre }}</td>
-                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">{{ cat.descripcion || '---' }}</td>
-                        <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                            <button @click="openEditModal(cat)" class="text-blue-600 hover:text-blue-900 dark:text-blue-400 dark:hover:text-blue-300 mr-3">Editar</button>
-                            <button @click="deleteCategory(cat.id)" class="text-red-600 hover:text-red-900 dark:text-red-400 dark:hover:text-red-300">Eliminar</button>
+                    <tr v-for="cat in categories" :key="cat.id" class="hover:bg-slate-50 dark:hover:bg-[#162742]/70 transition-colors">
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-mono text-slate-500 dark:text-slate-400">{{ cat.id }}</td>
+                        <td class="px-6 py-4 text-sm font-medium text-slate-900 dark:text-white max-w-[200px]" :title="cat.nombre">
+                            <div class="truncate">{{ cat.nombre }}</div>
+                        </td>
+                        <td class="px-6 py-4 text-sm text-slate-500 dark:text-slate-400 max-w-[300px]" :title="cat.descripcion || ''">
+                            <div class="line-clamp-2 break-words [overflow-wrap:anywhere]">{{ cat.descripcion || '---' }}</div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium space-x-3">
+                            <button @click="openEditModal(cat)" class="text-azul-cope dark:text-blue-400 hover:underline">Editar</button>
+                            <button @click="deleteCategory(cat.id)" class="text-red-600 dark:text-red-400 hover:underline">Eliminar</button>
                         </td>
                     </tr>
                 </tbody>
@@ -140,8 +144,8 @@ onMounted(() => {
         </div>
 
         <!-- Modal Create/Edit -->
-        <div v-if="showModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-900/50 backdrop-blur-sm">
-            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-xl w-full max-w-md p-6">
+        <div v-if="showModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/50 backdrop-blur-sm">
+            <div class="bg-white dark:bg-[#0f1d33] border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl w-full max-w-md p-6 animate-modal-enter">
                 <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-4">
                     {{ isEditing ? 'Editar Categoría' : 'Nueva Categoría' }}
                 </h3>

@@ -271,34 +271,34 @@ onMounted(() => {
             </div>
         </div>
 
-        <div class="w-full overflow-x-auto bg-white dark:bg-gray-800 rounded-lg shadow border border-gray-200 dark:border-gray-700">
-            <table class="min-w-full table-fixed divide-y divide-gray-200 dark:divide-gray-700">
+        <div class="w-full overflow-x-auto custom-scrollbar bg-white dark:bg-[#0f1d33] rounded-2xl shadow-sm dark:shadow-lg border border-slate-200/80 dark:border-slate-700/60">
+            <table class="min-w-[960px] w-full table-fixed divide-y divide-slate-200 dark:divide-slate-700/60">
                 <colgroup>
                     <col class="w-[12%]" /> <col class="w-[20%]" /> <col class="w-[15%]" /> <col class="w-[15%]" /> <col class="w-[13%]" /> <col class="w-[10%]" /> <col class="w-[15%]" /> </colgroup>
 
-                <thead class="bg-gray-50 dark:bg-gray-700/50">
+                <thead class="bg-slate-50 dark:bg-[#0b172a]">
                     <tr>
-                        <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Código</th>
-                        <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Equipo / Marca</th>
-                        <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Agencia</th>
-                        <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Responsable</th>
-                        <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Credenciales</th>
-                        <th class="px-6 py-3 text-center text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Estado</th>
-                        <th class="px-6 py-3 text-right text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Acciones</th>
+                        <th scope="col" class="px-6 py-3.5 text-left text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider">Código</th>
+                        <th scope="col" class="px-6 py-3.5 text-left text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider">Equipo / Marca</th>
+                        <th scope="col" class="px-6 py-3.5 text-left text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider">Agencia</th>
+                        <th scope="col" class="px-6 py-3.5 text-left text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider">Responsable</th>
+                        <th scope="col" class="px-6 py-3.5 text-left text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider">Credenciales</th>
+                        <th scope="col" class="px-6 py-3.5 text-center text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider">Estado</th>
+                        <th scope="col" class="px-6 py-3.5 text-right text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider">Acciones</th>
                     </tr>
                 </thead>
-                <tbody class="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
+                <tbody class="bg-white dark:bg-[#0f1d33] divide-y divide-slate-100 dark:divide-slate-700/60">
                     <tr v-if="loading && inventory.length === 0">
-                        <td colspan="7" class="px-6 py-8 text-center text-gray-500">
+                        <td colspan="7" class="px-6 py-8 text-center text-slate-500">
                             <BrandLoader />
                         </td>
                     </tr>
                     <tr v-else-if="inventory.length === 0">
-                        <td colspan="7" class="px-6 py-8 text-center text-gray-500">
+                        <td colspan="7" class="px-6 py-8 text-center text-slate-500 dark:text-slate-400">
                             {{ searchQuery || selectedAgency || selectedCategory ? 'No se encontraron resultados.' : 'No hay activos registrados.' }}
                         </td>
                     </tr>
-                    <tr v-for="item in inventory" :key="item.id" class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors group">
+                    <tr v-for="item in inventory" :key="item.id" class="hover:bg-slate-50 dark:hover:bg-[#162742]/70 transition-colors group">
                         <td class="px-6 py-4 break-all">
                             <div class="flex flex-col items-start gap-1">
                                 <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300">
